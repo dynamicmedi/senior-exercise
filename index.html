@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>의자에 앉아서 하는 상체 근력·유연성 운동</title>
 <style>
   :root{
@@ -43,7 +43,7 @@
   .total b{color:var(--ink)}
 
   /* ---------- 운동 화면 ---------- */
-  #play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+  #play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
   .top{display:flex;align-items:center;gap:16px;padding:14px 26px 10px}
   .phase{font-size:24px;font-weight:800;color:#fff;background:var(--accent);padding:6px 18px;border-radius:999px}
   .stepno{font-size:22px;color:var(--sub)}
@@ -91,11 +91,52 @@
     .tip{font-size:min(1.9vw,3.1vh);padding:8px 14px}
     .cb{padding:12px 24px;font-size:22px}
   }
-  @media (max-width:900px){
-    .homegrid{grid-template-columns:1fr}
-    .stage{grid-template-columns:1fr;grid-template-rows:42vh auto;overflow:auto}
-    .cb{padding:12px 16px;font-size:20px;min-width:0}
-    .cb.main{min-width:140px}
+  .short{display:none}
+  /* 휴대폰 세로 */
+  @media (max-width:700px){
+    #home{padding:22px 16px 40px}
+    h1{font-size:30px} .lead{font-size:18px;margin-bottom:18px}
+    .homegrid{grid-template-columns:1fr;gap:16px}
+    .box{padding:18px 16px;border-radius:18px} .box h2{font-size:21px}
+    .safe{padding-left:20px} .safe li{font-size:18px}
+    .startbtn{font-size:26px;padding:20px}
+    .opt,.seg button{font-size:17px}
+    .plan li{font-size:17px;gap:8px} .tag{font-size:12px;padding:2px 8px} .pt{font-size:14px}
+    .top{padding:10px 14px 8px;gap:10px}
+    .phase{font-size:16px;padding:4px 12px;white-space:nowrap}
+    .stepno,.clock{font-size:15px;white-space:nowrap}
+    .bar{margin:0 14px;height:8px}
+    .stage{display:flex;flex-direction:column;gap:10px;padding:10px 14px;overflow-y:auto}
+    .figure{flex:none;height:34vh;min-height:200px;border-radius:18px}
+    .sideflag{font-size:18px;padding:4px 12px;left:10px;top:10px}
+    .restbadge{font-size:15px}
+    .ename{font-size:28px;margin:0 0 2px}
+    .etarget{font-size:16px;margin-bottom:4px}
+    .countwrap{margin:0 0 4px;gap:10px}
+    .count{font-size:72px} .countof{font-size:20px;padding-bottom:6px}
+    .cue{font-size:24px;margin-bottom:8px}
+    .how li{font-size:17px;padding-left:34px;margin-bottom:4px}
+    .how li::before{width:24px;height:24px;font-size:14px;top:2px}
+    .tip{font-size:15px;padding:10px 12px;margin-top:6px}
+    .ctrl{gap:8px;padding:8px 14px 14px}
+    .cb{flex:1;min-width:0;padding:14px 6px;font-size:18px;border-radius:14px;white-space:nowrap}
+    .cb.main{min-width:0;flex:1.4}
+    #fsBtn{display:none}
+    .long{display:none} .short{display:inline}
+    .credit{right:14px;bottom:2px;font-size:11px}
+  }
+  /* 휴대폰 가로 */
+  @media (max-height:500px) and (orientation:landscape){
+    .top{padding:6px 14px 4px} .phase{font-size:15px;padding:3px 10px} .stepno,.clock{font-size:14px}
+    .stage{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 14px;overflow-y:auto}
+    .figure{height:auto;min-height:0}
+    .ename{font-size:24px} .etarget{font-size:14px} .count{font-size:56px} .countof{font-size:16px}
+    .cue{font-size:20px;margin-bottom:4px} .how li{font-size:15px;padding-left:30px;margin-bottom:2px}
+    .how li::before{width:22px;height:22px;font-size:13px;top:0}
+    .tip{font-size:13px;padding:6px 10px;margin-top:4px}
+    .sideflag{font-size:16px;padding:3px 10px;left:8px;top:8px} .credit{display:none}
+    .ctrl{padding:4px 14px 8px} .cb{padding:8px 6px;font-size:16px;flex:1;min-width:0} .cb.main{min-width:0}
+    #fsBtn{display:none}
   }
 </style>
 </head>
@@ -168,11 +209,11 @@
     </div>
   </div>
   <div class="ctrl">
-    <button class="cb" id="prevBtn">◀ 이전</button>
+    <button class="cb" id="prevBtn">◀<span class="long"> 이전</span><span class="short"> 이전</span></button>
     <button class="cb main" id="pauseBtn">❚❚ 잠시 멈춤</button>
     <button class="cb" id="nextBtn">다음 ▶</button>
     <button class="cb" id="fsBtn">⛶ 크게</button>
-    <button class="cb" id="homeBtn">처음으로</button>
+    <button class="cb" id="homeBtn"><span class="long">처음으로</span><span class="short">처음</span></button>
   </div>
   <div class="credit">© AIPS LAB · 그림 Gemini</div>
 </section>
@@ -579,8 +620,8 @@ function start(fromEx=0){
   const iv=setInterval(()=>{n--; if(n>0){sc.textContent=n;say(KNUM[n]);beep(520);}
     else{clearInterval(iv);sc.classList.add('hidden');enterStep(idx);resume();}},1100);
 }
-function resume(){running=true;last=performance.now();$('pauseBtn').textContent='❚❚ 잠시 멈춤';raf=requestAnimationFrame(tick);}
-function pause(){running=false;cancelAnimationFrame(raf);$('pauseBtn').textContent='▶ 계속하기';stopVoice();$('cue').textContent='잠시 멈췄어요';}
+function resume(){running=true;last=performance.now();$('pauseBtn').textContent= innerWidth<700?'❚❚ 멈춤':'❚❚ 잠시 멈춤';raf=requestAnimationFrame(tick);}
+function pause(){running=false;cancelAnimationFrame(raf);$('pauseBtn').textContent= innerWidth<700?'▶ 계속':'▶ 계속하기';stopVoice();$('cue').textContent='잠시 멈췄어요';}
 function jumpEx(delta){
   const exI=STEPS[cur].kind==='rest'? STEPS[cur].i-(delta<0?0:1) : STEPS[cur].i;
   let target=Math.max(0,Math.min(EX.length-1,exI+delta));
