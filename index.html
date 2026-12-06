@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의자에 앉아서 하는 상체 근력·유연성 운동</title>
+<style>
+  :root{
+    --bg:#FBF7F0; --card:#FFFFFF; --ink:#2B2A28; --sub:#6B655C;
+    --warm:#E8743B; --strength:#2F7D6D; --flex:#4A6FB5; --cool:#8A6BB0;
+    --line:#E9E2D6; --accent:var(--warm);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;}
+  button{font-family:inherit;cursor:pointer}
+  .hidden{display:none!important}
+
+  /* ---------- 시작 화면 ---------- */
+  #home{max-width:1180px;margin:0 auto;padding:36px 28px 60px}
+  .brand{font-size:15px;color:var(--sub);letter-spacing:.04em}
+  h1{font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:10px 0 8px;font-weight:800}
+  .lead{font-size:clamp(20px,2vw,26px);color:var(--sub);margin:0 0 28px}
+  .homegrid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+  .box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px 26px}
+  .box h2{font-size:26px;margin:0 0 14px}
+  .safe li{font-size:22px;line-height:1.5;margin-bottom:8px}
+  .startbtn{display:block;width:100%;margin-top:22px;padding:26px;border:0;border-radius:20px;
+    background:var(--strength);color:#fff;font-size:34px;font-weight:800;box-shadow:0 6px 0 #1f5a4e}
+  .startbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1f5a4e}
+  .opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+  .opt{display:flex;align-items:center;gap:10px;font-size:20px}
+  .seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:10px 18px;font-size:20px;color:var(--sub)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .plan{list-style:none;padding:0;margin:0}
+  .plan li{display:flex;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px dashed var(--line);font-size:21px}
+  .plan li button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%}
+  .plan li button:hover .pn{text-decoration:underline}
+  .tag{font-size:15px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .pt{margin-left:auto;color:var(--sub);font-size:17px;white-space:nowrap}
+  .total{font-size:22px;margin:4px 0 12px;color:var(--sub)}
+  .total b{color:var(--ink)}
+
+  /* ---------- 운동 화면 ---------- */
+  #play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+  .top{display:flex;align-items:center;gap:16px;padding:14px 26px 10px}
+  .phase{font-size:24px;font-weight:800;color:#fff;background:var(--accent);padding:6px 18px;border-radius:999px}
+  .stepno{font-size:22px;color:var(--sub)}
+  .clock{margin-left:auto;font-size:22px;color:var(--sub)}
+  .bar{height:12px;background:var(--line);margin:0 26px;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .stage{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;padding:18px 26px;min-height:0}
+  .figure{position:relative;background:#FBF7F0;border-radius:28px;border:3px solid var(--line);overflow:hidden;min-height:0}
+  .figure svg,.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .figure img{transition:none}
+  .sideflag{position:absolute;left:18px;top:16px;font-size:28px;font-weight:800;background:var(--ink);color:#fff;padding:6px 18px;border-radius:14px}
+  .info{display:flex;flex-direction:column;min-height:0}
+  .ename{font-size:clamp(38px,4.6vw,66px);font-weight:900;line-height:1.1;margin:4px 0 6px}
+  .etarget{font-size:clamp(20px,2vw,27px);color:var(--sub);margin-bottom:12px}
+  .countwrap{display:flex;align-items:flex-end;gap:16px;margin:4px 0 10px}
+  .count{font-size:clamp(90px,13vw,190px);font-weight:900;line-height:.9;color:var(--accent);font-variant-numeric:tabular-nums}
+  .countof{font-size:clamp(26px,3vw,42px);color:var(--sub);padding-bottom:12px}
+  .cue{font-size:clamp(28px,3.2vw,46px);font-weight:800;margin:0 0 12px;min-height:1.3em}
+  .how{list-style:none;padding:0;margin:0 0 10px}
+  .how li{font-size:clamp(21px,2.1vw,29px);line-height:1.45;padding-left:44px;position:relative;margin-bottom:6px}
+  .how li::before{content:attr(data-n);position:absolute;left:0;top:3px;width:32px;height:32px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .tip{margin-top:auto;font-size:clamp(19px,1.9vw,25px);background:#FFF3D6;border-radius:16px;padding:12px 16px;line-height:1.45}
+  .tip b{color:#A0560F}
+  .ctrl{display:flex;gap:14px;justify-content:center;padding:10px 26px 18px;align-items:center}
+  .cb{border:0;border-radius:18px;padding:16px 28px;font-size:26px;font-weight:800;background:#fff;border:3px solid var(--line);color:var(--ink);min-width:140px}
+  .cb.main{background:var(--ink);color:#fff;border-color:var(--ink);min-width:220px}
+  .credit{position:absolute;right:22px;bottom:8px;font-size:13px;color:#A59D90}
+
+  /* 휴식/다음 */
+  .restbadge{display:inline-block;font-size:24px;font-weight:800;color:var(--sub);background:#EFE9DF;border-radius:12px;padding:4px 14px;margin-bottom:6px}
+
+  /* 끝 화면 */
+  #done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg);padding:30px}
+  #done h2{font-size:clamp(40px,5vw,70px);margin:0 0 12px}
+  #done p{font-size:clamp(22px,2.4vw,32px);color:var(--sub);margin:0 0 30px;line-height:1.5}
+
+  #startcount{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(251,247,240,.96);font-size:clamp(160px,24vw,320px);font-weight:900;color:var(--strength);z-index:5}
+
+  @media (max-height:820px) and (min-width:901px){
+    .count{font-size:min(13vw,19vh)}
+    .ename{font-size:min(4.6vw,8vh)}
+    .how li{font-size:min(2.1vw,3.6vh)}
+    .cue{font-size:min(3.2vw,5vh);margin-bottom:6px}
+    .tip{font-size:min(1.9vw,3.1vh);padding:8px 14px}
+    .cb{padding:12px 24px;font-size:22px}
+  }
+  @media (max-width:900px){
+    .homegrid{grid-template-columns:1fr}
+    .stage{grid-template-columns:1fr;grid-template-rows:42vh auto;overflow:auto}
+    .cb{padding:12px 16px;font-size:20px;min-width:0}
+    .cb.main{min-width:140px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 시작 화면 ================= -->
+<section id="home">
+  <div class="brand">AIPS LAB · 어르신 건강운동</div>
+  <h1>의자에 앉아서 하는<br>상체 근력 · 유연성 운동</h1>
+  <p class="lead">화면 속 선생님을 보며 천천히 따라 하세요. 숫자는 목소리로 함께 세어 드립니다.</p>
+
+  <div class="homegrid">
+    <div>
+      <div class="box">
+        <h2>시작하기 전에 꼭 확인하세요</h2>
+        <ul class="safe">
+          <li>바퀴가 없고 <b>팔걸이 없는 튼튼한 의자</b>에 앉으세요.</li>
+          <li>의자 <b>앞쪽 절반</b>에 앉아 발바닥을 바닥에 붙이세요.</li>
+          <li>동작 중에 <b>숨을 참지 마세요.</b> 힘줄 때 "후—" 내쉽니다.</li>
+          <li><b>아프면 바로 멈추세요.</b> 어지럽거나 가슴이 답답해도 멈추세요.</li>
+          <li>어깨 수술·통증이 있으면 팔을 <b>아프지 않은 높이까지만</b> 올리세요.</li>
+        </ul>
+        <div class="opts">
+          <div class="opt">빠르기
+            <span class="seg" id="speedSeg">
+              <button data-v="slow" class="on">천천히</button><button data-v="normal">보통</button>
+            </span>
+          </div>
+          <div class="opt">목소리 안내
+            <span class="seg" id="voiceSeg">
+              <button data-v="on" class="on">켜기</button><button data-v="off">끄기</button>
+            </span>
+          </div>
+        </div>
+        <button class="startbtn" id="startBtn">▶ 운동 시작하기</button>
+      </div>
+    </div>
+    <div class="box">
+      <h2>오늘의 운동</h2>
+      <div class="total">전체 <b id="totalMin">약 15분</b> · 동작 15가지</div>
+      <ul class="plan" id="planList"></ul>
+      <div style="font-size:16px;color:var(--sub);margin-top:10px">동작 이름을 누르면 그 동작부터 시작합니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 운동 화면 ================= -->
+<section id="play" class="hidden">
+  <div class="top">
+    <span class="phase" id="phase">준비운동</span>
+    <span class="stepno" id="stepno">1 / 15</span>
+    <span class="clock" id="clock">남은 시간 15:00</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="stage">
+    <div class="figure" id="figure">
+      <svg id="svgFig" viewBox="0 0 300 360" aria-hidden="true"></svg>
+      <img id="imgA" alt="">
+      <img id="imgB" alt="">
+      <div class="sideflag hidden" id="sideflag">오른쪽</div>
+    </div>
+    <div class="info">
+      <div id="restTag" class="restbadge hidden">잠깐 쉬어요 · 다음 동작</div>
+      <div class="ename" id="ename"></div>
+      <div class="etarget" id="etarget"></div>
+      <div class="countwrap"><span class="count" id="count"></span><span class="countof" id="countof"></span></div>
+      <div class="cue" id="cue"></div>
+      <ul class="how" id="how"></ul>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="cb" id="prevBtn">◀ 이전</button>
+    <button class="cb main" id="pauseBtn">❚❚ 잠시 멈춤</button>
+    <button class="cb" id="nextBtn">다음 ▶</button>
+    <button class="cb" id="fsBtn">⛶ 크게</button>
+    <button class="cb" id="homeBtn">처음으로</button>
+  </div>
+  <div class="credit">© AIPS LAB · 그림 Gemini</div>
+</section>
+
+<div id="startcount" class="hidden">3</div>
+
+<section id="done" class="hidden">
+  <h2>수고하셨습니다! 👏</h2>
+  <p>오늘 운동을 모두 마쳤습니다.<br>물 한 잔 드시고, 일주일에 <b>2~3번</b> 꾸준히 해 보세요.</p>
+  <div style="display:flex;gap:14px">
+    <button class="cb main" id="againBtn">다시 하기</button>
+    <button class="cb" id="doneHome">처음 화면</button>
+  </div>
+</section>
+
+<script src="audio/manifest.js"></script>
+<script>
+/* =========================================================
+   운동 데이터
+   pose: l/r = 화면 왼쪽/오른쪽 팔
+     a: 위팔 각도(아래=0, 바깥쪽 +, 머리 위=180)
+     e: 아래팔 추가 각도(+ 바깥/위쪽, - 몸 안쪽)
+     s,f: 위팔/아래팔 길이 비율(앞으로 뻗을 때 짧게 보임)
+   tilt: 고개 기울기, shrug: 어깨 올림(-), lean: 상체 기울기
+   ========================================================= */
+const PH = {
+  warm:{name:'준비운동',color:'#E8743B'},
+  str:{name:'근력운동',color:'#2F7D6D'},
+  flex:{name:'유연성운동',color:'#4A6FB5'},
+  cool:{name:'정리운동',color:'#8A6BB0'}
+};
+const P = (la,le,ra,re,extra={}) => Object.assign({l:{a:la,e:le,s:1,f:1},r:{a:ra,e:re,s:1,f:1},tilt:0,shrug:0,lean:0},extra);
+const fore = (p,s,f)=>{p.l.s=p.r.s=s;p.l.f=p.r.f=f;return p};
+
+const EX = [
+ {id:'w1',ph:'warm',name:'어깨 으쓱',target:'목·어깨 풀기',type:'reps',reps:8,tempo:3,
+  how:['팔은 편하게 내립니다','어깨를 귀 쪽으로 쓱 올리고','툭 내려놓습니다'],
+  talk:'자, 먼저 어깨부터 살살 풀어 볼게요. 팔은 편하게 툭 내려놓으시고요. 제가 올리고, 하면 어깨를 귀 쪽으로 쓱 올리시고, 내리고, 하면 툭 하고 힘을 빼시면 됩니다. 목은 길게 쭉 빼 주시고요. 자, 같이 해 볼까요?',
+  tip:'<b>목은 길게</b>, 어깨만 올렸다 내립니다.',
+  cueA:'내리고',cueB:'올리고',A:P(8,0,8,0),B:P(8,0,8,0,{shrug:-14})},
+ {id:'w2',ph:'warm',name:'어깨 뒤로 돌리기',target:'어깨 관절 풀기',type:'reps',reps:8,tempo:3,
+  how:['손끝을 어깨에 올립니다','팔꿈치로 큰 원을 그리듯','뒤쪽으로 천천히 돌립니다'],
+  talk:'이번에는 어깨를 돌려 볼게요. 손끝을 양쪽 어깨 위에 살짝 올려 주세요. 네, 좋습니다. 이제 팔꿈치로 커다란 원을 그린다고 생각하시고, 뒤쪽으로 천천히 돌려 주세요. 크게, 천천히요.',
+  tip:'원을 <b>크게, 천천히</b> 그려 주세요.',
+  cueA:'앞으로',cueB:'뒤로',A:P(25,-150,25,-150),B:P(70,-160,70,-160,{shrug:-8})},
+ {id:'w3',ph:'warm',name:'팔 벌려 심호흡',target:'가슴 열기 · 호흡',type:'reps',reps:5,tempo:6,
+  how:['코로 숨을 마시며 팔을 옆으로 올리고','입으로 "후—" 내쉬며 내립니다'],
+  talk:'몸이 조금 풀리셨죠? 이번에는 숨을 크게 쉬어 볼게요. 코로 숨을 들이마시면서 팔을 옆으로 쭉 올리고요, 입으로 후, 내쉬면서 천천히 내려 주세요. 팔은 아프지 않은 데까지만 올리시면 됩니다.',
+  tip:'팔은 <b>아프지 않은 높이</b>까지만 올립니다.',
+  cueA:'후— 내쉬고',cueB:'마시고',A:P(10,0,10,0),B:P(140,0,140,0)},
+
+ {id:'s1',ph:'str',name:'앞으로 나란히',target:'어깨 앞쪽 근육',type:'reps',reps:10,tempo:4,
+  how:['주먹을 가볍게 쥡니다','두 팔을 앞으로 어깨 높이까지 올리고','천천히 내립니다'],
+  talk:'자, 이제부터 근력 운동이에요. 첫 번째는 앞으로 나란히입니다. 주먹을 가볍게 쥐시고요, 두 팔을 앞으로 어깨 높이까지 쭉 올렸다가, 천천히 내려 주세요. 올릴 때 후, 하고 숨을 내쉬시면 훨씬 편해요. 허리는 곧게 펴 주시고요.',
+  tip:'올릴 때 <b>"후—" 숨을 내쉽니다.</b> 허리는 곧게.',
+  cueA:'천천히 내리고',cueB:'앞으로 올리고',A:P(8,0,8,0),B:fore(P(35,0,35,0),.35,.3)},
+ {id:'s2',ph:'str',name:'옆으로 날개 펴기',target:'어깨 옆쪽 근육',type:'reps',reps:10,tempo:4,
+  how:['팔을 몸 옆에 둡니다','새가 날개를 펴듯 옆으로 어깨 높이까지','천천히 내립니다'],
+  talk:'이번에는 새가 날개를 펴듯이 해 볼게요. 팔을 몸 옆에 두셨다가, 옆으로 어깨 높이까지 쭉 들어 올리고, 다시 천천히 내려 주세요. 어깨보다 높이 올리지 않으셔도 됩니다. 딱 어깨 높이까지만요.',
+  tip:'<b>어깨 높이보다 높이 올리지 않습니다.</b>',
+  cueA:'천천히 내리고',cueB:'옆으로 올리고',A:P(10,0,10,0),B:P(88,0,88,0)},
+ {id:'s3',ph:'str',name:'팔 굽혀 당기기',target:'팔 앞쪽 근육 (알통)',type:'reps',reps:10,tempo:4,
+  how:['손바닥이 앞을 보게 주먹을 쥡니다','팔꿈치를 옆구리에 붙인 채','주먹을 어깨 쪽으로 당겼다 내립니다'],
+  talk:'이번엔 팔 힘을 길러 볼게요. 주먹을 쥐고 손바닥이 앞을 보게 해 주세요. 팔꿈치는 옆구리에 딱 붙이시고요, 주먹을 어깨 쪽으로 쭉 당겼다가, 천천히 내려 주세요. 팔꿈치가 옆구리에서 떨어지지 않게요.',
+  tip:'<b>팔꿈치는 옆구리에 딱 붙여</b> 둡니다.',
+  cueA:'내리고',cueB:'당기고',A:P(8,0,8,0),B:P(14,-160,14,-160)},
+ {id:'s4',ph:'str',name:'하늘 밀기',target:'어깨·팔 뒤쪽 근육',type:'reps',reps:10,tempo:4,
+  how:['두 손을 어깨 옆에 둡니다','하늘을 밀 듯 팔을 위로 쭉 뻗고','다시 어깨 옆으로 내립니다'],
+  talk:'좋아요, 이번에는 하늘을 밀어 볼게요. 두 손을 어깨 옆에 두시고요, 하늘을 쭉 밀어 올린다는 느낌으로 팔을 위로 뻗었다가, 다시 어깨 옆으로 내려 주세요. 어깨가 불편하신 분은 머리 높이까지만 올리셔도 충분합니다.',
+  tip:'어깨가 불편하면 <b>머리 높이까지만</b> 밀어 올리세요.',
+  cueA:'내리고',cueB:'위로 밀고',A:P(70,110,70,110),B:P(168,0,168,0)},
+ {id:'s5',ph:'str',name:'손바닥 꾹 밀기',target:'가슴 근육',type:'reps',reps:6,tempo:6,
+  how:['가슴 앞에서 두 손바닥을 맞댑니다','서로 꾹— 밀면서 "하나, 둘, 셋" 버티고','힘을 풉니다'],
+  talk:'이번에는 가슴 운동이에요. 가슴 앞에서 두 손바닥을 맞대 주세요. 이제 서로 꾹 밀면서 버티시고요, 다시 힘을 풀어 주세요. 밀 때 숨을 참지 마시고, 후, 내쉬면서 하시면 됩니다.',
+  tip:'밀 때 <b>숨을 참지 말고</b> 소리 내어 숫자를 세세요.',
+  cueA:'힘 풀고',cueB:'꾹 밀고',A:P(22,-112,22,-112),B:P(26,-118,26,-118,{shrug:-3})},
+ {id:'s6',ph:'str',name:'노 젓기',target:'등·자세 근육',type:'reps',reps:10,tempo:4,
+  how:['두 팔을 앞으로 뻗어 주먹을 쥡니다','노를 젓듯 팔꿈치를 뒤로 당기며','날개뼈를 꼭 모았다가 다시 뻗습니다'],
+  talk:'근력 운동 마지막이에요. 노 젓기를 해 볼게요. 두 팔을 앞으로 쭉 뻗으시고요, 노를 젓듯이 팔꿈치를 뒤로 당기면서 등 뒤에서 날개뼈를 꼭 모아 주세요. 그리고 다시 앞으로 쭉 뻗습니다. 가슴은 활짝 펴 주시고요.',
+  tip:'가슴을 펴고 <b>등 뒤에서 날개뼈를 모은다</b>고 생각하세요.',
+  cueA:'앞으로 뻗고',cueB:'뒤로 당기고',A:fore(P(35,0,35,0),.35,.3),B:P(22,-140,22,-140)},
+
+ {id:'f1',ph:'flex',name:'목 옆 늘리기',target:'목 옆쪽',type:'hold',hold:15,sides:['오른쪽','왼쪽'],
+  how:['두 손은 무릎 위에 편하게 둡니다','귀를 어깨 쪽으로 천천히 기울이고','그대로 멈춰 숨을 쉽니다'],
+  talk:'근력 운동 정말 잘하셨어요. 이제부터는 몸을 쭉쭉 늘려 볼게요. 두 손은 무릎 위에 편하게 두시고요, 귀를 어깨 쪽으로 천천히 기울여 주세요. 목은 돌리지 마시고 기울이기만 하시면 됩니다. 먼저 오른쪽부터 해 볼게요.',holdTalk:'네, 그대로 멈추시고요. 코로 천천히 숨 쉬세요. 목 옆이 시원하게 늘어나죠?',
+  tip:'<b>목은 절대 돌리지 마세요.</b> 기울이기만 합니다.',
+  cue:'그대로 숨 쉬세요',A:P(8,0,8,0),B:P(8,0,8,0,{tilt:24}),B2:P(8,0,8,0,{tilt:-24})},
+ {id:'f2',ph:'flex',name:'팔 감싸 안기',target:'어깨 뒤쪽',type:'hold',hold:15,sides:['오른팔','왼팔'],
+  how:['한 팔을 가슴 앞으로 가로질러 뻗고','다른 손으로 팔꿈치 위를 감싸','몸 쪽으로 살짝 당깁니다'],
+  talk:'이번에는 어깨 뒤쪽을 늘려 볼게요. 한 팔을 가슴 앞으로 쭉 가로질러 뻗으시고요, 다른 손으로 팔꿈치 위를 감싸서 몸 쪽으로 살짝 당겨 주세요. 당기는 느낌이 드는 데까지만요. 먼저 오른팔부터 할게요.',holdTalk:'네, 그대로요. 너무 세게 당기지 마시고, 편안하게 숨 쉬세요.',
+  tip:'어깨가 <b>당기는 느낌</b>까지만, 아프면 덜 당깁니다.',
+  cue:'살짝 당기고 숨 쉬세요',A:P(8,0,8,0),B:P(-68,0,30,-120),B2:P(30,-120,-68,0)},
+ {id:'f3',ph:'flex',name:'옆구리 늘리기',target:'옆구리·겨드랑이',type:'hold',hold:15,sides:['오른쪽','왼쪽'],
+  how:['한 팔을 머리 위로 올리고','반대쪽으로 상체를 천천히 기울입니다','다른 손은 의자를 잡습니다'],
+  talk:'이번에는 옆구리를 늘려 볼게요. 한 손은 의자를 꼭 잡으시고요, 다른 팔을 머리 위로 올려서 반대쪽으로 천천히 기울여 주세요. 엉덩이는 의자에 붙인 채로요. 먼저 오른팔을 올려 볼게요.',holdTalk:'좋아요, 옆구리가 길게 늘어나죠? 그대로 숨 쉬세요.',
+  tip:'의자를 잡고 <b>엉덩이는 의자에 붙인 채</b> 기울입니다.',
+  cue:'길게 늘리고 숨 쉬세요',A:P(8,0,8,0),B:P(8,0,165,10,{lean:-14}),B2:P(165,10,8,0,{lean:14})},
+ {id:'f4',ph:'flex',name:'가슴 활짝 펴기',target:'가슴·어깨 앞쪽',type:'hold',hold:20,
+  how:['두 손을 허리에 얹습니다','팔꿈치를 뒤로 당기며 가슴을 활짝 펴고','시선은 정면을 봅니다'],
+  talk:'이번에는 가슴을 활짝 펴 볼게요. 두 손을 허리에 얹으시고요, 팔꿈치를 뒤로 당기면서 가슴을 앞으로 쭉 내밀어 주세요. 고개는 젖히지 마시고 시선은 정면을 보시면 됩니다.',holdTalk:'네, 가슴을 활짝 편 채로 그대로요. 천천히 숨 쉬세요.',
+  tip:'고개를 뒤로 젖히지 말고 <b>가슴만</b> 내밉니다.',
+  cue:'가슴 펴고 숨 쉬세요',A:P(8,0,8,0),B:P(30,0,30,0,{shrug:4})},
+ {id:'f5',ph:'flex',name:'손목·손가락 늘리기',target:'손목·아래팔',type:'hold',hold:15,sides:['오른손','왼손'],
+  how:['한 팔을 앞으로 뻗어 손바닥이 앞을 보게','다른 손으로 손가락을 몸 쪽으로','살살 당깁니다'],
+  talk:'유연성 운동 마지막이에요. 손목을 늘려 볼게요. 한 팔을 앞으로 쭉 뻗어서 손바닥이 앞을 보게 하시고요, 다른 손으로 손가락을 몸 쪽으로 살살 당겨 주세요. 팔꿈치는 쭉 펴시고요. 먼저 오른손부터 할게요.',holdTalk:'네, 살살 당긴 채로 그대로요. 손목 안쪽이 시원하시죠?',
+  tip:'팔꿈치는 <b>쭉 펴고</b>, 손가락을 부드럽게 당깁니다.',
+  cue:'살살 당기고 숨 쉬세요',A:P(8,0,8,0),B:fore(P(30,-70,35,0),.4,.35),B2:fore(P(35,0,30,-70),.4,.35)},
+
+ {id:'c1',ph:'cool',name:'마무리 심호흡',target:'몸과 마음 정리',type:'reps',reps:4,tempo:8,
+  how:['두 손을 배 위에 얹습니다','코로 깊게 마시고','입으로 길게 "후—" 내쉽니다'],
+  talk:'오늘 운동, 거의 다 왔어요. 마지막으로 숨을 고르면서 마무리할게요. 두 손을 배 위에 살포시 얹으시고요, 눈을 감으셔도 좋아요. 코로 깊게 들이마시고, 입으로 길게, 후, 내쉬세요.',
+  tip:'눈을 감아도 좋습니다. <b>오늘도 수고하셨습니다.</b>',
+  cueA:'후— 길게 내쉬고',cueB:'깊게 마시고',A:P(20,-120,20,-120),B:P(22,-118,22,-118,{shrug:-6})}
+];
+
+/* =========================================================
+   설정
+   ========================================================= */
+let SPEED='slow', VOICE=true;
+const KNUM=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열','열하나','열둘'];
+const INTRO_MIN=9, REST_STR=15, REST=7, SIDE_SWITCH=5;
+
+function tempoOf(ex){return ex.tempo*(SPEED==='slow'?1.25:1);}
+function introText(ex){ return ex.talk; }
+function audDur(t){const m=(window.TTS_MANIFEST||{})[t];return Array.isArray(m)?m[1]/(SPEED==='slow'?0.92:1):0;}
+function jong(w){const c=w.charCodeAt(w.length-1)-0xAC00;return c<0||c>11171?0:c%28;}
+const J={ieyo:w=>w+(jong(w)?'이에요':'예요'), eul:w=>w+(jong(w)?'을':'를'), euro:w=>{const j=jong(w);return w+(j&&j!==8?'으로':'로');}};
+const REST_T=[
+  n=>`아주 잘하셨어요! 잠깐 숨 고르시고요. 다음은 ${J.ieyo(n)}.`,
+  n=>`좋아요, 수고하셨어요. 물 한 모금 드셔도 좋아요. 이어서 ${J.eul(n)} 해 볼게요.`,
+  n=>`잘 따라 하고 계세요. 잠깐 쉬었다가, ${J.euro(n)} 넘어갈게요.`
+];
+function restText(i,name){ return REST_T[i%3](name.replace(/[·]/g,' ')); }
+function switchText(side){ return `좋아요, 천천히 풀어 주시고요. 이번엔 반대쪽, ${side} 해 볼게요.`; }
+function countText(rep,reps){ return rep===reps? `마지막, ${KNUM[rep]}!` : KNUM[rep]; }
+function introLen(ex){
+  const t=[ex.name, ...ex.how].join(' ').length;
+  let d=Math.max(INTRO_MIN, Math.round(t*0.2*(SPEED==='slow'?1.1:1))+2);
+  const m=(window.TTS_MANIFEST||{})[introText(ex)];
+  if(Array.isArray(m)) d=Math.max(d, Math.ceil(m[1]/(SPEED==='slow'?0.92:1))+4);
+  return d;
+}
+
+/* 단계(타임라인) 만들기 */
+let STEPS=[];
+function build(){
+  STEPS=[];
+  EX.forEach((ex,i)=>{
+    STEPS.push({kind:'intro',ex,i,dur:introLen(ex)});
+    if(ex.type==='reps'){
+      STEPS.push({kind:'reps',ex,i,dur:ex.reps*tempoOf(ex)});
+    }else{
+      const sides=ex.sides||[null];
+      sides.forEach((s,k)=>{
+        if(k>0) STEPS.push({kind:'switch',ex,i,side:s,sideIdx:k,dur:Math.max(SIDE_SWITCH,Math.ceil(audDur(switchText(s))+1.5))});
+        STEPS.push({kind:'hold',ex,i,side:s,sideIdx:k,dur:Math.max(ex.hold,Math.ceil(audDur(ex.holdTalk||ex.cue)+5))});
+      });
+    }
+    if(i<EX.length-1){const nx=EX[i+1];STEPS.push({kind:'rest',ex:nx,i:i+1,from:ex,dur:Math.max(ex.ph==='str'?REST_STR:REST,Math.ceil(audDur(restText(i+1,nx.name))+2))});}
+  });
+}
+function totalSec(){return STEPS.reduce((a,s)=>a+s.dur,0);}
+
+/* =========================================================
+   SVG 임시 캐릭터 (제미나이 그림이 없을 때 사용)
+   ========================================================= */
+const SKIN='#F2C9A5', SHIRT='#6FA8A0', PANTS='#5B6B85', HAIR='#D9D6D0';
+function rad(d){return d*Math.PI/180}
+function armPath(sx,sy,arm,side){
+  const sgn= side==='l'?-1:1;
+  const L1=58*arm.s, L2=54*arm.f;
+  const a=rad(arm.a), b=rad(arm.a+arm.e);
+  const ex=sx+sgn*Math.sin(a)*L1, ey=sy+Math.cos(a)*L1;
+  const hx=ex+sgn*Math.sin(b)*L2, hy=ey+Math.cos(b)*L2;
+  return {ex,ey,hx,hy};
+}
+function drawFig(p){
+  const hipY=232, shY=150+p.shrug*0.5;
+  let s='';
+  // 의자
+  s+=`<rect x="78" y="238" width="144" height="16" rx="6" fill="#C9A27A"/>
+      <rect x="86" y="254" width="12" height="84" rx="4" fill="#B08A62"/>
+      <rect x="202" y="254" width="12" height="84" rx="4" fill="#B08A62"/>
+      <rect x="92" y="118" width="116" height="122" rx="14" fill="#D9B892" opacity=".55"/>`;
+  // 다리
+  s+=`<path d="M128 240 L120 300 M172 240 L180 300" stroke="${PANTS}" stroke-width="30" stroke-linecap="round"/>
+      <ellipse cx="114" cy="330" rx="22" ry="9" fill="#4A4A4A"/><ellipse cx="186" cy="330" rx="22" ry="9" fill="#4A4A4A"/>
+      <path d="M120 300 L116 326 M180 300 L184 326" stroke="${PANTS}" stroke-width="24" stroke-linecap="round"/>`;
+  // 상체 (기울기)
+  s+=`<g transform="rotate(${p.lean} 150 ${hipY})">`;
+  const lx=112, rx=188;
+  const L=armPath(lx,shY,p.l,'l'), R=armPath(rx,shY,p.r,'r');
+  const arm=(x,y,A)=>`<path d="M${x} ${y} L${A.ex.toFixed(1)} ${A.ey.toFixed(1)} L${A.hx.toFixed(1)} ${A.hy.toFixed(1)}" fill="none" stroke="${SHIRT}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="${A.hx.toFixed(1)}" cy="${A.hy.toFixed(1)}" r="11" fill="${SKIN}"/>`;
+  // 팔이 몸 뒤로 가는 경우 먼저 그림
+  const behind = p.l.a<0||p.r.a<0? '' : '';
+  s+=`<path d="M${lx} ${shY} Q150 ${shY-10} ${rx} ${shY} L178 ${hipY} L122 ${hipY} Z" fill="${SHIRT}"/>`;
+  s+=`<rect x="122" y="${hipY-14}" width="56" height="18" rx="6" fill="${PANTS}"/>`;
+  // 머리
+  s+=`<g transform="rotate(${p.tilt} 150 ${shY-8})">
+       <rect x="141" y="${shY-26}" width="18" height="22" fill="${SKIN}"/>
+       <circle cx="150" cy="${shY-52}" r="30" fill="${SKIN}"/>
+       <path d="M120 ${shY-56} Q150 ${shY-100} 180 ${shY-56} Q176 ${shY-78} 150 ${shY-80} Q124 ${shY-78} 120 ${shY-56}Z" fill="${HAIR}"/>
+       <circle cx="139" cy="${shY-50}" r="3.2" fill="#3A3A3A"/><circle cx="161" cy="${shY-50}" r="3.2" fill="#3A3A3A"/>
+       <path d="M140 ${shY-38} Q150 ${shY-31} 160 ${shY-38}" stroke="#B5654A" stroke-width="3" fill="none" stroke-linecap="round"/>
+       <circle cx="132" cy="${shY-41}" r="5" fill="#F4A9A0" opacity=".6"/><circle cx="168" cy="${shY-41}" r="5" fill="#F4A9A0" opacity=".6"/>
+     </g>`;
+  s+=arm(lx,shY,L)+arm(rx,shY,R);
+  s+=`</g>`;
+  return s;
+}
+function lerp(a,b,t){return a+(b-a)*t}
+function lerpPose(A,B,t){
+  const la=(x,y)=>({a:lerp(x.a,y.a,t),e:lerp(x.e,y.e,t),s:lerp(x.s,y.s,t),f:lerp(x.f,y.f,t)});
+  return {l:la(A.l,B.l),r:la(A.r,B.r),tilt:lerp(A.tilt,B.tilt,t),shrug:lerp(A.shrug,B.shrug,t),lean:lerp(A.lean,B.lean,t)};
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+/* =========================================================
+   제미나이 그림 (img/아이디_a.png, img/아이디_b.png ...)
+   ========================================================= */
+const IMG={};  // key -> HTMLImageElement (loaded)
+function imgKey(ex,which){return `img/${ex.id}_${which}.jpg`;}
+function preload(){
+  EX.forEach(ex=>{
+    const keys=['a','b']; if(ex.sides&&ex.sides.length>1) keys.push('b2');
+    keys.forEach(k=>{const im=new Image();im.onload=()=>{IMG[imgKey(ex,k)]=im.src};im.src=imgKey(ex,k);});
+  });
+}
+const svg=document.getElementById('svgFig'), imA=document.getElementById('imgA'), imB=document.getElementById('imgB');
+function showPose(ex,t,useB2){
+  const bk = useB2?'b2':'b';
+  const a=IMG[imgKey(ex,'a')], b=IMG[imgKey(ex,bk)];
+  if(a&&b){
+    svg.style.display='none'; imA.style.display=imB.style.display='block';
+    if(imA.getAttribute('src')!==a) imA.src=a;
+    if(imB.getAttribute('src')!==b) imB.src=b;
+    imB.style.opacity = Math.min(1,Math.max(0,(t-.3)/.4)); imA.style.opacity = 1;
+  }else{
+    imA.style.display=imB.style.display='none'; svg.style.display='block';
+    const B = useB2&&ex.B2?ex.B2:ex.B;
+    svg.innerHTML=drawFig(lerpPose(ex.A,B,t));
+  }
+}
+
+/* =========================================================
+   음성
+   ========================================================= */
+let koVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices().filter(v=>/ko/i.test(v.lang));
+  koVoice = vs.find(v=>/Yuna|유나|Google|Heami|SunHi/i.test(v.name))||vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+/* 구글 TTS로 미리 만든 음성 (audio/manifest.js) — 없으면 브라우저 음성 */
+const AUD={};
+function loadTTS(){
+  const m=window.TTS_MANIFEST||{};
+  for(const [t,v] of Object.entries(m)){const f=Array.isArray(v)?v[0]:v;const a=new Audio('audio/'+f);a.preload='auto';a._dur=Array.isArray(v)?v[1]:0;AUD[t]=a;}
+}
+let curAud=null;
+function say(text,{interrupt=true}={}){
+  if(!VOICE) return;
+  const a=AUD[text];
+  if(a){
+    if(curAud&&interrupt){curAud.pause();}
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    try{a.currentTime=0;}catch(e){}
+    a.playbackRate= SPEED==='slow'?0.92:1.0;
+    a.play().catch(()=>{});
+    curAud=a; return;
+  }
+  if(!('speechSynthesis' in window)) return;
+  if(interrupt) speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR'; if(koVoice) u.voice=koVoice;
+  u.rate= SPEED==='slow'?0.85:0.95; u.pitch=1.0;
+  speechSynthesis.speak(u);
+}
+function stopVoice(){ if(curAud) curAud.pause(); if('speechSynthesis' in window) speechSynthesis.cancel(); }
+let actx=null;
+function beep(f=880,d=.12){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+    g.gain.setValueAtTime(.18,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);
+    o.start();o.stop(actx.currentTime+d);}catch(e){}
+}
+
+/* =========================================================
+   진행 엔진
+   ========================================================= */
+const $=id=>document.getElementById(id);
+let cur=0, elapsed=0, running=false, last=0, raf=0, spoken={};
+function stepStartTime(k){let t=0;for(let i=0;i<k;i++)t+=STEPS[i].dur;return t;}
+
+function renderStatic(st){
+  const ex=st.ex, ph=PH[ex.ph];
+  document.documentElement.style.setProperty('--accent',ph.color);
+  $('phase').textContent=ph.name;
+  $('stepno').textContent=`${st.i+1} / ${EX.length}`;
+  $('ename').textContent=ex.name;
+  $('etarget').textContent=ex.target;
+  $('how').innerHTML=ex.how.map((h,k)=>`<li data-n="${k+1}">${h}</li>`).join('');
+  $('tip').innerHTML='💡 '+ex.tip;
+  $('restTag').classList.toggle('hidden',st.kind!=='rest');
+  const sf=$('sideflag');
+  if(st.side){sf.textContent=st.side;sf.classList.remove('hidden')}else sf.classList.add('hidden');
+}
+
+function enterStep(k){
+  cur=k; spoken={};
+  const st=STEPS[k]; renderStatic(st);
+  const ex=st.ex;
+  if(st.kind==='intro'){
+    $('count').textContent=''; $('countof').textContent='';
+    $('cue').textContent = ex.type==='reps'?`${ex.reps}번 할게요`:`${ex.hold}초씩 멈춰요`;
+    say(introText(ex));
+  }else if(st.kind==='reps'){
+    $('countof').textContent=`/ ${ex.reps}번`;
+    beep(660);
+  }else if(st.kind==='hold'){
+    $('countof').textContent='초';
+    beep(660);
+    say(ex.holdTalk||ex.cue);
+  }else if(st.kind==='switch'){
+    $('count').textContent=''; $('countof').textContent='';
+    $('cue').textContent=`이번엔 ${st.side}`;
+    say(switchText(st.side));
+  }else if(st.kind==='rest'){
+    $('count').textContent=''; $('countof').textContent='';
+    $('cue').textContent='물 한 모금, 숨 고르기';
+    say(restText(st.i,ex.name));
+  }
+}
+
+function tick(now){
+  if(!running) return;
+  const dt=(now-last)/1000; last=now;
+  elapsed+=Math.min(dt,0.25);
+  const st=STEPS[cur];
+  const t0=stepStartTime(cur);
+  let local=elapsed-t0;
+  if(local>=st.dur){
+    if(cur+1>=STEPS.length){finish();return;}
+    enterStep(cur+1);
+    local=elapsed-stepStartTime(cur);
+  }
+  update(STEPS[cur],local);
+  raf=requestAnimationFrame(tick);
+}
+
+function update(st,local){
+  const ex=st.ex;
+  const total=totalSec();
+  $('barFill').style.width=(elapsed/total*100).toFixed(1)+'%';
+  const remain=Math.max(0,Math.ceil(total-elapsed));
+  $('clock').textContent=`남은 시간 ${Math.floor(remain/60)}:${String(remain%60).padStart(2,'0')}`;
+
+  if(st.kind==='reps'){
+    const T=tempoOf(ex);
+    const rep=Math.min(ex.reps,Math.floor(local/T)+1);
+    const ph=(local%T)/T;               // 0~1
+    // 앞 절반: A→B, 뒤 절반: B→A
+    const t = ph<.5? ease(ph*2) : ease(1-(ph-.5)*2);
+    showPose(ex,t,false);
+    $('count').textContent=rep;
+    $('cue').textContent = ph<.5? ex.cueB : ex.cueA;
+    const key='r'+rep;
+    if(!spoken[key]){spoken[key]=1; say(countText(rep,ex.reps)); }
+    const k2='h'+rep;
+    if(ph>=.5&&!spoken[k2]){spoken[k2]=1;}
+  }else if(st.kind==='hold'){
+    const t=Math.min(1,local/1.5);
+    showPose(ex,ease(t),st.sideIdx===1);
+    const left=Math.max(0,Math.ceil(st.dur-local));
+    $('count').textContent=left;
+    $('cue').textContent=ex.cue;
+    if(left<=3&&left>=1&&!spoken['c'+left]){spoken['c'+left]=1;say(KNUM[left],{interrupt:false});}
+  }else if(st.kind==='intro'){
+    // 설명하는 동안 천천히 동작 미리 보여주기
+    const T=4, ph=(local%T)/T;
+    const t = ph<.5? ease(ph*2) : ease(1-(ph-.5)*2);
+    showPose(ex,t*0.9,false);
+    const left=Math.ceil(st.dur-local);
+    if(left<=3&&left>=1){$('count').textContent=left;$('countof').textContent='초 뒤 시작';}
+  }else if(st.kind==='switch'){
+    showPose(ex,0,false);
+  }else if(st.kind==='rest'){
+    showPose(ex,0,false);
+    const left=Math.ceil(st.dur-local);
+    $('count').textContent=left; $('countof').textContent='초 쉬기';
+  }
+}
+
+function start(fromEx=0){
+  build();
+  const idx=STEPS.findIndex(s=>s.kind==='intro'&&s.i===fromEx);
+  $('home').classList.add('hidden'); $('done').classList.add('hidden'); $('play').classList.remove('hidden');
+  elapsed=stepStartTime(idx);
+  enterStep(idx); update(STEPS[idx],0);
+  // 3,2,1 카운트
+  const sc=$('startcount'); sc.classList.remove('hidden');
+  let n=3; sc.textContent=n; say('자, 준비되셨죠? 셋'); beep(520);
+  const iv=setInterval(()=>{n--; if(n>0){sc.textContent=n;say(KNUM[n]);beep(520);}
+    else{clearInterval(iv);sc.classList.add('hidden');enterStep(idx);resume();}},1100);
+}
+function resume(){running=true;last=performance.now();$('pauseBtn').textContent='❚❚ 잠시 멈춤';raf=requestAnimationFrame(tick);}
+function pause(){running=false;cancelAnimationFrame(raf);$('pauseBtn').textContent='▶ 계속하기';stopVoice();$('cue').textContent='잠시 멈췄어요';}
+function jumpEx(delta){
+  const exI=STEPS[cur].kind==='rest'? STEPS[cur].i-(delta<0?0:1) : STEPS[cur].i;
+  let target=Math.max(0,Math.min(EX.length-1,exI+delta));
+  const idx=STEPS.findIndex(s=>s.kind==='intro'&&s.i===target);
+  elapsed=stepStartTime(idx); enterStep(idx); update(STEPS[idx],0);
+  if(running){last=performance.now();}
+}
+function finish(){
+  running=false;cancelAnimationFrame(raf);
+  $('play').classList.add('hidden');$('done').classList.remove('hidden');
+  say('오늘 운동 모두 끝났습니다. 정말 수고 많으셨어요! 물 한 잔 천천히 드시고요, 다음에도 같이 해요.');
+}
+function goHome(){
+  running=false;cancelAnimationFrame(raf);stopVoice();
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  $('play').classList.add('hidden');$('done').classList.add('hidden');$('home').classList.remove('hidden');
+  renderPlan();
+}
+
+/* =========================================================
+   시작 화면
+   ========================================================= */
+function renderPlan(){
+  build();
+  const ul=$('planList');
+  ul.innerHTML=EX.map((ex,i)=>{
+    const ph=PH[ex.ph];
+    const amt= ex.type==='reps'?`${ex.reps}번`:`${ex.hold}초${ex.sides?' × 양쪽':''}`;
+    return `<li><button data-i="${i}"><span class="tag" style="background:${ph.color}">${ph.name}</span>
+      <span class="pn">${i+1}. ${ex.name}</span><span class="pt">${amt}</span></button></li>`;
+  }).join('');
+  $('totalMin').textContent=`약 ${Math.round(totalSec()/60)}분`;
+  ul.querySelectorAll('button').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+function seg(id,cb){
+  const el=$(id);
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    el.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v);});
+}
+seg('speedSeg',v=>{SPEED=v;renderPlan();});
+seg('voiceSeg',v=>{VOICE=v==='on';});
+$('startBtn').onclick=()=>start(0);
+$('pauseBtn').onclick=()=>running?pause():resume();
+$('nextBtn').onclick=()=>jumpEx(1);
+$('prevBtn').onclick=()=>jumpEx(-1);
+$('homeBtn').onclick=goHome;
+$('againBtn').onclick=()=>start(0);
+$('doneHome').onclick=goHome;
+$('fsBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen(); };
+document.addEventListener('keydown',e=>{
+  if($('play').classList.contains('hidden'))return;
+  if(e.code==='Space'){e.preventDefault();running?pause():resume();}
+  if(e.code==='ArrowRight')jumpEx(1);
+  if(e.code==='ArrowLeft')jumpEx(-1);
+});
+
+preload();
+loadTTS();
+renderPlan();
+</script>
+</body>
+</html>
